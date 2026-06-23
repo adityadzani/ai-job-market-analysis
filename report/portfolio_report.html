@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Shift - Indonesian Tech Job Market Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --blue: #3b82f6;
+            --blue-glow: rgba(59,130,246,0.25);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16,185,129,0.12);
+            --purple: #8b5cf6;
+            --purple-glow: rgba(139,92,246,0.12);
+            --amber: #f59e0b;
+            --amber-glow: rgba(245,158,11,0.12);
+            --rose: #f43f5e;
+            --rose-glow: rgba(244,63,94,0.10);
+            --slide-w: 960px;
+            --slide-h: 540px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #1a1a2e;
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+            gap: 2rem;
+        }
+
+        /* -- SLIDE -- */
+        .slide {
+            width: var(--slide-w);
+            height: var(--slide-h);
+            background: var(--bg);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+
+        .slide-inner {
+            flex: 1;
+            padding: 2.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .page-num {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 1.5rem;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            z-index: 2;
+        }
+
+        /* -- TYPOGRAPHY -- */
+        .slide-label {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 0.4rem;
+        }
+
+        .slide-title {
+            font-size: 1.65rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.6rem;
+        }
+
+        .slide-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .small-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* -- HERO -- */
+        .hero-glow {
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 450px; height: 450px;
+            background: radial-gradient(circle, var(--blue-glow) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .hero-glow-2 {
+            position: absolute;
+            bottom: -120px; left: -80px;
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, var(--purple-glow) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.9rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-lead {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 520px;
+            line-height: 1.55;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .hero-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.3rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.68rem;
+            font-weight: 600;
+        }
+
+        .hero-badge .dot {
+            display: inline-block;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        /* -- STAT ROW -- */
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-top: auto;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 0.75rem;
+            text-align: center;
+            position: relative; overflow: hidden;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+
+        .stat-box:nth-child(1)::before { background: var(--blue); }
+        .stat-box:nth-child(2)::before { background: var(--emerald); }
+        .stat-box:nth-child(3)::before { background: var(--purple); }
+        .stat-box:nth-child(4)::before { background: var(--amber); }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .stat-box:nth-child(1) .stat-val { color: var(--blue); }
+        .stat-box:nth-child(2) .stat-val { color: var(--emerald); }
+        .stat-box:nth-child(3) .stat-val { color: var(--purple); }
+        .stat-box:nth-child(4) .stat-val { color: var(--amber); }
+
+        .stat-lbl { font-size: 0.65rem; color: var(--text-muted); font-weight: 500; margin-top: 0.15rem; }
+
+        /* -- CHART LAYOUT -- */
+        .chart-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.75rem;
+            align-items: center;
+            flex: 1;
+        }
+
+        .chart-col img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .chart-col-full {
+            text-align: center;
+        }
+
+        .chart-col-full img {
+            width: 100%;
+            max-height: 310px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* -- INSIGHT -- */
+        .insight {
+            border-radius: 8px;
+            padding: 0.7rem 0.9rem;
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.6rem;
+        }
+
+        .insight-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+        .insight-blue   { background: rgba(59,130,246,0.08); border-left: 3px solid var(--blue); }
+        .insight-green  { background: var(--emerald-glow);   border-left: 3px solid var(--emerald); }
+        .insight-amber  { background: var(--amber-glow);     border-left: 3px solid var(--amber); }
+        .insight-rose   { background: var(--rose-glow);      border-left: 3px solid var(--rose); }
+        .insight-purple { background: var(--purple-glow);     border-left: 3px solid var(--purple); }
+
+        .insight h4 { font-size: 0.72rem; font-weight: 700; margin-bottom: 0.15rem; }
+        .insight p  { font-size: 0.72rem; color: var(--text-secondary); margin: 0; line-height: 1.45; }
+
+        /* -- METHOD TABLE -- */
+        .method-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.75rem;
+        }
+
+        .method-table th, .method-table td {
+            padding: 0.45rem 0.7rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .method-table th {
+            color: var(--text-muted);
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .method-table td { color: var(--text-secondary); }
+        .method-table td:first-child { color: var(--text-primary); font-weight: 600; }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            background: rgba(59,130,246,0.1);
+            padding: 0.1rem 0.35rem;
+            border-radius: 4px;
+            color: var(--blue);
+        }
+
+        /* -- TAKEAWAY LIST -- */
+        .take-list {
+            list-style: none; padding: 0;
+            display: flex; flex-direction: column; gap: 0.5rem;
+            counter-reset: take;
+        }
+
+        .take-list li {
+            counter-increment: take;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.65rem 0.9rem 0.65rem 2.75rem;
+            position: relative;
+        }
+
+        .take-list li::before {
+            content: counter(take);
+            position: absolute; left: 0.85rem; top: 0.65rem;
+            width: 20px; height: 20px;
+            background: var(--blue); color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.6rem; font-weight: 700;
+        }
+
+        .take-list li h4 { font-size: 0.75rem; font-weight: 700; margin-bottom: 0.1rem; }
+        .take-list li p  { font-size: 0.68rem; color: var(--text-secondary); margin: 0; line-height: 1.45; }
+
+        /* -- TWO CHART GRID -- */
+        .two-chart {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .two-chart img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* -- DIVIDER -- */
+        hr.divider { display: none; }
+
+        /* -- PRINT / PDF -- */
+        @page {
+            size: 960px 540px;
+            margin: 0;
+        }
+
+        @media print {
+            body { background: none; padding: 0; gap: 0; }
+            .slide {
+                border-radius: 0;
+                box-shadow: none;
+                page-break-after: always;
+                page-break-inside: avoid;
+            }
+            .slide:last-child { page-break-after: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== SLIDE 1: TITLE ========== -->
+<div class="slide">
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div class="slide-inner">
+        <div class="hero-title">The <span>AI Shift</span> in the<br>Indonesian Job Market</div>
+        <div class="hero-lead">Is AI replacing traditional data roles, or creating entirely new ones? I extracted 1,700+ live job postings and analyzed the supply &amp; demand signals to find out.</div>
+        <div class="hero-meta">
+            <span class="hero-badge"><span class="dot" style="background:var(--blue)"></span>Source: Dealls Job API</span>
+            <span class="hero-badge"><span class="dot" style="background:var(--emerald)"></span>Period: 2024 - 2026</span>
+            <span class="hero-badge"><span class="dot" style="background:var(--purple)"></span>Tools: Python, Pandas, Scikit-Learn</span>
+        </div>
+    </div>
+    <span class="page-num">1 / 12</span>
+</div>
+
+<!-- ========== SLIDE 2: KEY NUMBERS ========== -->
+<div class="slide">
+    <div class="slide-inner">
+        <div class="slide-label">The Dataset</div>
+        <div class="slide-title">A Snapshot of Indonesia's Active Job Market</div>
+        <div class="slide-subtitle">Data was extracted in real-time from the Dealls (SejutaCita) undocumented REST API, covering every active listing as of June 23, 2026.</div>
+        <div class="stat-row" style="margin-top:1.5rem;">
+            <div class="stat-box">
+                <div class="stat-val">1,727</div>
+                <div class="stat-lbl">Active Job Postings</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">600+</div>
+                <div class="stat-lbl">Unique Companies</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">13</div>
+                <div class="stat-lbl">Dedicated AI/ML Roles</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">6.2 Jt</div>
+                <div class="stat-lbl">Median Salary (IDR/mo)</div>
+            </div>
+        </div>
+    </div>
+    <span class="page-num">2 / 12</span>
+</div>
+
+<!-- ========== SLIDE 3: METHODOLOGY ========== -->
+<div class="slide">
+    <div class="slide-inner">
+        <div class="slide-label">Methodology</div>
+        <div class="slide-title">How I Built the Data Pipeline</div>
+        <table class="method-table" style="margin-top:0.5rem">
+            <thead><tr><th>Step</th><th>Details</th></tr></thead>
+            <tbody>
+                <tr><td>API Endpoint</td><td><span class="mono">api.sejutacita.id/v1/explore-job/job</span></td></tr>
+                <tr><td>Extraction</td><td>Custom Python script, paginated across 35 pages (50 jobs/page), 0.5s delay between requests</td></tr>
+                <tr><td>Records</td><td>1,727 active job postings spanning 2022 - 2026</td></tr>
+                <tr><td>Fields</td><td>Title, Company, Sector, Salary Range, Skills, Workplace Type, <strong>View Count, Applicant Count</strong></td></tr>
+                <tr><td>Classification</td><td>Regex keyword matching into 9 functional categories (AI/ML, Data Eng, Traditional Data, SWE, etc.)</td></tr>
+                <tr><td>Analysis</td><td>Pandas EDA, Matplotlib charts, demand metrics (views, applicants, conversion rates)</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <span class="page-num">3 / 12</span>
+</div>
+
+<!-- ========== SLIDE 4: HIRING MOMENTUM ========== -->
+<div class="slide">
+    <div class="slide-inner">
+        <div class="chart-layout">
+            <div>
+                <div class="slide-label">Finding 1</div>
+                <div class="slide-title" style="font-size:1.4rem">Hiring Is Accelerating - Fast</div>
+                <div class="insight insight-green">
+                    <div class="insight-icon">&#x1F4C8;</div>
+                    <div>
+                        <h4>3.4x Growth in 18 Months</h4>
+                        <p>Job postings surged from 97 in Jan 2025 to 329 in June 2026. Indonesia's tech hiring engine is firing on all cylinders. This creates both opportunity and saturation.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-col">
+                <img src="chart_timeline.png" alt="Hiring timeline chart">
+            </div>
+        </div>
+    </div>
+    <span class="page-num">4 / 12</span>
+</div>
+
+<!-- ========== SLIDE 5: CATEGORIES ========== -->
+<div class="slide">
+    <div class="slide-inner">
+        <div class="chart-layout">
+            <div>
+                <div class="slide-label">Finding 2</div>
+                <div class="slide-title" style="font-size:1.4rem">Where Are Companies Hiring?</div>
+                <div class="insight insight-purple">
+                    <div class="insight-icon">&#x1F3ED;</div>
+                    <div>
+                        <h4>Not Just Tech Companies</h4>
+                        <p>Gym, Electronics, and FMCG lead hiring volume. Traditional industries are digitizing rapidly. Sales &amp; Marketing dominate, but Software Engineering is the largest tech category.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-col">
+                <img src="chart_categories.png" alt="Role categories">
+            </div>
+        </div>
+    </div>
+    <span class="page-num">5 / 12</span>
+</div>
+
+<!-- ========== SLIDE 6: AI SCARCITY ========== -->
+<div class="slide">
+    <div class="slide-inner" style="padding:2rem 2.5rem">
+        <div class="slide-label" style="color:var(--rose)">Core Finding</div>
+        <div class="slide-title" style="font-size:1.35rem">The AI Talent Gap: Few Roles, High Premium</div>
+        <div class="chart-col-full" style="margin:0.4rem 0">
+            <img src="chart_ai_scarcity.png" alt="AI scarcity panels">
+        </div>
+        <div class="insight insight-rose">
+            <div class="insight-icon">&#x26A0;</div>
+            <div>
+                <h4>The Paradox</h4>
+                <p>AI/ML has the <strong>fewest open roles</strong> (13) but the <strong>highest salary</strong> and <strong>most flexibility</strong> (27% remote/hybrid). Most companies haven't figured out what to do with AI yet. The ones that have are paying a premium.</p>
+            </div>
+        </div>
+    </div>
+    <span class="page-num">6 / 12</span>
+</div>
+
+<!-- ========== SLIDE 7: DEMAND - COMPETITION ========== -->
+<div class="slide">
+    <div class="slide-inner">
+        <div class="chart-layout">
+            <div>
+                <div class="slide-label" style="color:var(--amber)">Demand Analysis</div>
+                <div class="slide-title" style="font-size:1.35rem">The Over-Supply Problem: Who's Fighting for Jobs?</div>
+                <div class="insight insight-amber">
+                    <div class="insight-icon">&#x1F525;</div>
+                    <div>
+                        <h4>Traditional Data = Most Competitive</h4>
+                        <p>Traditional Data roles attract a <strong>median of 428 applicants</strong> per posting - 3x more than AI/ML roles (142). The market is flooded with data analyst candidates, but starved for AI engineers.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-col">
+                <img src="chart_demand_competition.png" alt="Applicants per job">
+            </div>
+        </div>
+    </div>
+    <span class="page-num">7 / 12</span>
+</div>
+
+<!-- ========== SLIDE 8: DEMAND - SCATTER ========== -->
+<div class="slide">
+    <div class="slide-inner" style="padding:2rem 2.5rem">
+        <div class="slide-label" style="color:var(--amber)">Demand Analysis</div>
+        <div class="slide-title" style="font-size:1.35rem">Job Demand Map: Views vs. Applicants</div>
+        <div class="chart-col-full" style="margin:0.3rem 0">
+            <img src="chart_demand_scatter.png" alt="Demand scatter plot">
+        </div>
+        <div class="insight insight-green">
+            <div class="insight-icon">&#x1F4A1;</div>
+            <div>
+                <h4>Reading the Quadrants</h4>
+                <p><strong>High Views + Few Applicants = Hard to Fill</strong> (AI/ML roles live here). <strong>High Views + Many Applicants = Oversaturated</strong> (Traditional Data &amp; SWE). The scatter reveals which categories employers are desperately seeking vs. where candidates are piling up.</p>
+            </div>
+        </div>
+    </div>
+    <span class="page-num">8 / 12</span>
+</div>
+
+<!-- ========== SLIDE 9: DEMAND - CONVERSION ========== -->
+<div class="slide">
+    <div class="slide-inner">
+        <div class="chart-layout">
+            <div>
+                <div class="slide-label" style="color:var(--amber)">Demand Analysis</div>
+                <div class="slide-title" style="font-size:1.35rem">Application Rate: Who Dares to Apply?</div>
+                <div class="insight insight-blue">
+                    <div class="insight-icon">&#x1F3AF;</div>
+                    <div>
+                        <h4>Conversion = Confidence</h4>
+                        <p>Higher conversion rates (% of viewers who apply) indicate roles where candidates feel qualified. Lower rates suggest roles with intimidating requirements - typically specialized engineering and AI positions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-col">
+                <img src="chart_demand_conversion.png" alt="Conversion rate chart">
+            </div>
+        </div>
+    </div>
+    <span class="page-num">9 / 12</span>
+</div>
+
+<!-- ========== SLIDE 10: SALARY ========== -->
+<div class="slide">
+    <div class="slide-inner">
+        <div class="chart-layout">
+            <div>
+                <div class="slide-label">Compensation</div>
+                <div class="slide-title" style="font-size:1.4rem">Follow the Money</div>
+                <div class="small-text">Each dot = a real job posting. The black line = median.</div>
+                <div class="insight insight-green" style="margin-top:0.5rem">
+                    <div class="insight-icon">&#x1F4B0;</div>
+                    <div>
+                        <h4>The Salary Hierarchy</h4>
+                        <p>AI/ML and Data Engineering cluster at <strong>Rp 7-8 Jt/month</strong>. Product &amp; Design hovers at <strong>Rp 6.5 Jt</strong>. Specialization in data infrastructure commands a measurable premium.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-col">
+                <img src="chart_salary.png" alt="Salary strip plot">
+            </div>
+        </div>
+    </div>
+    <span class="page-num">10 / 12</span>
+</div>
+
+<!-- ========== SLIDE 11: SKILLS ========== -->
+<div class="slide">
+    <div class="slide-inner">
+        <div class="chart-layout">
+            <div>
+                <div class="slide-label">Skills Landscape</div>
+                <div class="slide-title" style="font-size:1.4rem">The Skills Arms Race</div>
+                <div class="insight insight-purple">
+                    <div class="insight-icon">&#x1F9E0;</div>
+                    <div>
+                        <h4>"Skill Creep" Is Happening</h4>
+                        <p>SQL (29 mentions), Python (18), and Data Analysis (41) now appear in marketing, finance, and operations roles. Data literacy is becoming a baseline, not a specialty.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-col">
+                <img src="chart_skills.png" alt="Skills chart">
+            </div>
+        </div>
+    </div>
+    <span class="page-num">11 / 12</span>
+</div>
+
+<!-- ========== SLIDE 12: CONCLUSION ========== -->
+<div class="slide">
+    <div class="slide-inner" style="padding:2rem 3rem">
+        <div class="slide-label">Conclusion</div>
+        <div class="slide-title" style="font-size:1.4rem; margin-bottom:0.5rem">Is AI Replacing Data Jobs? <span style="color:var(--emerald)">No. But the numbers tell a clear story.</span></div>
+        <ol class="take-list">
+            <li>
+                <h4>Traditional Data Is Oversaturated</h4>
+                <p>428 median applicants per posting. The talent supply massively exceeds demand. Standing out requires more than SQL + Excel.</p>
+            </li>
+            <li>
+                <h4>AI/ML = Scarce Talent, Premium Pay</h4>
+                <p>Only 13 dedicated roles but median 142 applicants (3x less competition). Highest salary and 27% remote/hybrid flexibility.</p>
+            </li>
+            <li>
+                <h4>Software Engineering Is Still King</h4>
+                <p>89 active SWE roles outnumber AI 7:1. Companies build infrastructure first; the AI layer comes on top.</p>
+            </li>
+            <li>
+                <h4>The Career Path Is Clear</h4>
+                <p>Learn to build software &amp; data pipelines first, then specialize in AI implementation. That intersection is where the premium lives.</p>
+            </li>
+        </ol>
+    </div>
+    <span class="page-num">12 / 12</span>
+</div>
+
+</body>
+</html>
